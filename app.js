@@ -5,10 +5,11 @@ const PORT = 8081;
 //middleware para processar dados do corpo de requisição (JSON)
 app.use(express.json());
 
-app.post('', (req, res) => {
+app.post('/soma', (req, res) => {
     try {
-        const {  } = req.body;
+        const { numeros } = req.body;
 
+        const soma = numeros.reduce((acumulador, numero) => acumulador + numero, 0); //Serve para calcular a soma total dos numeros colocadas em notas, o 0 define o começo do acumulador
 
         res.status(201).json({ message: `` });
 
