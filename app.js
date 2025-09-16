@@ -16,7 +16,7 @@ app.post('/alunos', (req, res) => {
 
         };
 
-        const soma = notas.reduce((acumulador, notas) => acumulador + notas, 0); //Serve para calcular a soma total dos numeros colocadas em notas, o 0 define o começo do acumulador
+        const soma = notas.reduce((acumulador, nota) => acumulador + nota, 0); //Serve para calcular a soma total dos numeros colocadas em notas, o 0 define o começo do acumulador
         const media = soma / notas.length; //divide o valor da soma pela quantidade de valores em notas com o length, que ve o tamanho
 
         //se a média for maior ou igual a seis então a situação é APROVADO, se não (:) é REPROVADO
