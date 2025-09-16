@@ -10,7 +10,7 @@ app.post('', (req, res) => {
         const {  } = req.body;
 
 
-        res.status(201).json({ message: `Autentificação concluida. Usuário e senha corretos!` });
+        res.status(201).json({ message: `` });
 
     } catch (error) {
         console.log(error)
