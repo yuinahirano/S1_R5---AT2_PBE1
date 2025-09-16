@@ -9,9 +9,17 @@ app.post('/soma', (req, res) => {
     try {
         const { numeros } = req.body;
 
-        const soma = numeros.reduce((acumulador, numero) => acumulador + numero, 0); //Serve para calcular a soma total dos numeros colocadas em notas, o 0 define o começo do acumulador
-
-        res.status(201).json({ message: `` });
+        //foreach analisa todos os numeros da array
+        numeros.forEach(numero => {
+            //valida se o valor é numérico
+            if (isNaN(numero)) {
+                res.status(401).json({ message: `Valores inseridos inválidos!` });
+            }
+        });
+        
+        const soma = numeros.reduce((acumulador, numero) => acumulador + numero, 0); //Serve para calcular a soma total dos numeros colocadas, o 0 define o começo do acumulador
+        
+        res.status(201).json({ message: `O resultado da soma é ${soma}` });
 
     } catch (error) {
         console.log(error)
